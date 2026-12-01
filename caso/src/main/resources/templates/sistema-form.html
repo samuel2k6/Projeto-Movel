@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro / Edição</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+    <div class="container form-container">
+
+        <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
+        <!-- ==================== FORMULÁRIO CLIENTE ==================== -->
+        <div th:if="${tipo == 'clientes'}">
+            <h1 th:text="${clienteForm.id != null} ? 'Editar Cliente' : 'Novo Cliente'" style="margin-bottom: 20px;"></h1>
+            <form th:action="@{/sistema/clientes/salvar}" th:object="${clienteForm}" method="post">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label for="nomeCliente">Nome Completo:</label>
+                    <input type="text" id="nomeCliente" th:field="*{nome}" placeholder="Digite o nome" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="emailCliente">E-mail:</label>
+                    <input type="email" id="emailCliente" th:field="*{email}" placeholder="exemplo@email.com" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" th:text="${clienteForm.id != null} ? 'Atualizar' : 'Salvar'"></button>
+                    <a th:href="@{/sistema(aba='clientes')}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- ==================== FORMULÁRIO MÓVEL ==================== -->
+        <div th:if="${tipo == 'moveis'}">
+            <h1 th:text="${movelForm.id != null} ? 'Editar Móvel' : 'Novo Móvel'" style="margin-bottom: 20px;"></h1>
+            <form th:action="@{/sistema/moveis/salvar}" th:object="${movelForm}" method="post">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label for="nomeMovel">Nome / Descrição:</label>
+                    <input type="text" id="nomeMovel" th:field="*{nome}" placeholder="Ex: Sofá 3 Lugares" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="precoMovel">Preço (R$):</label>
+                    <input type="number" step="0.01" id="precoMovel" th:field="*{preco}" placeholder="0.00" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" th:text="${movelForm.id != null} ? 'Atualizar' : 'Salvar'"></button>
+                    <a th:href="@{/sistema(aba='moveis')}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- ==================== FORMULÁRIO PEDIDO ==================== -->
+        <div th:if="${tipo == 'pedidos'}">
+            <h1 th:text="${pedidoForm.id != null} ? 'Editar Pedido' : 'Novo Pedido'" style="margin-bottom: 20px;"></h1>
+            <form th:action="@{/sistema/pedidos/salvar}" th:object="${pedidoForm}" method="post">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label for="clientePedido">Cliente:</label>
+                    <select id="clientePedido" th:field="*{cliente}" required>
+                        <option value="">-- Selecione um Cliente --</option>
+                        <option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nome}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="movelPedido">Móvel:</label>
+                    <select id="movelPedido" th:field="*{movel}" required>
+                        <option value="">-- Selecione um Móvel --</option>
+                        <option th:each="m : ${moveis}" th:value="${m.id}" th:text="${m.nome}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="qtdPedido">Quantidade:</label>
+                    <input type="number" id="qtdPedido" th:field="*{quantidade}" min="1" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" th:text="${pedidoForm.id != null} ? 'Atualizar' : 'Registrar Pedido'"></button>
+                    <a th:href="@{/sistema(aba='pedidos')}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</body>
+</html>

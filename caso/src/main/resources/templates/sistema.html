@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Gestão</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sistema de Gestão</h1>
+        </div>
+
+        <!-- Mensagens Flash -->
+        <div th:if="${mensagem}" class="alert alert-success" th:text="${mensagem}"></div>
+        <div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
+
+        <!-- Abas -->
+        <div class="tabs">
+            <button type="button" class="tab-btn" th:classappend="${abaAtiva == 'clientes'} ? 'active'" onclick="abrirAba('clientes', this)">Clientes</button>
+            <button type="button" class="tab-btn" th:classappend="${abaAtiva == 'moveis'} ? 'active'" onclick="abrirAba('moveis', this)">Móveis</button>
+            <button type="button" class="tab-btn" th:classappend="${abaAtiva == 'pedidos'} ? 'active'" onclick="abrirAba('pedidos', this)">Pedidos</button>
+        </div>
+
+        <!-- ==================== ABA CLIENTES ==================== -->
+        <div id="clientes" class="tab-content" th:classappend="${abaAtiva == 'clientes'} ? 'active'">
+            <div class="header">
+                <h2>Clientes Cadastrados</h2>
+                <a th:href="@{/sistema/form(tipo='clientes')}" class="btn btn-primary">+ Novo Cliente</a>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Nome</th><th>E-mail</th><th>Ações</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${clientes}">
+                        <td th:text="${c.id}"></td>
+                        <td th:text="${c.nome}"></td>
+                        <td th:text="${c.email}"></td>
+                        <td class="acoes">
+                            <a th:href="@{/sistema/clientes/editar/{id}(id=${c.id})}" class="btn btn-edit">Editar</a>
+                            <form th:action="@{/sistema/clientes/excluir/{id}(id=${c.id})}" method="post" onsubmit="return confirm('Excluir este cliente?');">
+                                <button type="submit" class="btn btn-delete">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(clientes)}">
+                        <td colspan="4" class="empty">Nenhum cliente cadastrado.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ==================== ABA MÓVEIS ==================== -->
+        <div id="moveis" class="tab-content" th:classappend="${abaAtiva == 'moveis'} ? 'active'">
+            <div class="header">
+                <h2>Móveis Cadastrados</h2>
+                <a th:href="@{/sistema/form(tipo='moveis')}" class="btn btn-primary">+ Novo Móvel</a>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Nome</th><th>Preço</th><th>Ações</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="m : ${moveis}">
+                        <td th:text="${m.id}"></td>
+                        <td th:text="${m.nome}"></td>
+                        <td th:text="'R$ ' + ${m.preco}"></td>
+                        <td class="acoes">
+                            <a th:href="@{/sistema/moveis/editar/{id}(id=${m.id})}" class="btn btn-edit">Editar</a>
+                            <form th:action="@{/sistema/moveis/excluir/{id}(id=${m.id})}" method="post" onsubmit="return confirm('Excluir este móvel?');">
+                                <button type="submit" class="btn btn-delete">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(moveis)}">
+                        <td colspan="4" class="empty">Nenhum móvel cadastrado.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ==================== ABA PEDIDOS ==================== -->
+        <div id="pedidos" class="tab-content" th:classappend="${abaAtiva == 'pedidos'} ? 'active'">
+            <div class="header">
+                <h2>Pedidos Registrados</h2>
+                <a th:href="@{/sistema/form(tipo='pedidos')}" class="btn btn-primary">+ Novo Pedido</a>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Cliente</th><th>Móvel</th><th>Quantidade</th><th>Ações</th></tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${pedidos}">
+                        <td th:text="${p.id}"></td>
+                        <td th:text="${p.cliente != null ? p.cliente.nome : '-'}"></td>
+                        <td th:text="${p.movel != null ? p.movel.nome : '-'}"></td>
+                        <td th:text="${p.quantidade}"></td>
+                        <td class="acoes">
+                            <a th:href="@{/sistema/pedidos/editar/{id}(id=${p.id})}" class="btn btn-edit">Editar</a>
+                            <form th:action="@{/sistema/pedidos/excluir/{id}(id=${p.id})}" method="post" onsubmit="return confirm('Excluir este pedido?');">
+                                <button type="submit" class="btn btn-delete">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(pedidos)}">
+                        <td colspan="5" class="empty">Nenhum pedido registrado.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function abrirAba(nomeAba, botao) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(nomeAba).classList.add('active');
+            botao.classList.add('active');
+        }
+    </script>
+</body>
+</html>

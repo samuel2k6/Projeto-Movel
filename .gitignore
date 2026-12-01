@@ -1,0 +1,44 @@
+# ==========================================
+# FRONTEND (Angular / Node.js)
+# ==========================================
+frontend-angular/node_modules/
+frontend-angular/dist/
+frontend-angular/.angular/
+frontend-angular/.sass-cache/
+frontend-angular/coverage/
+*.tsbuildinfo
+
+# Logs do Node/NPM
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# BACKEND (Java / Spring Boot / Maven)
+# ==========================================
+caso/target/
+!.mvn/wrapper/maven-wrapper.jar
+*.jar
+*.war
+*.ear
+*.class
+hs_err_pid*
+
+# ==========================================
+# AMBIENTE, IDEs E SISTEMA OPERACIONAL
+# ==========================================
+# Variáveis de ambiente (senhas e chaves)
+.env
+.env.local
+
+# IDEs (VS Code, IntelliJ, Eclipse)
+.vscode/
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
